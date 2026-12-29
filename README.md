@@ -57,3 +57,14 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## ng g c ragComponent --flat 
+no folder generated
+
+To generate an Angular component without a test file (.spec.ts), use:
+
+ng generate component component-name --skip-tests
+
+Short command:
+
+ng g c component-name --skip-tests
