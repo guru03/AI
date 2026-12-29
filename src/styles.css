@@ -1,3 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
 
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #002050;
+}
+
+.customNavbar {
+    .navbar-nav {
+        .nav-link {
+            padding: .5rem 1rem;
+            font-size: 18px;
+        }
+    }
+}
+
 @import 'tailwindcss';
