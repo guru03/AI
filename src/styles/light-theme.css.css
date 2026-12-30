@@ -1,0 +1,25 @@
+:root,
+html.light {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --bg-navbar: #ffffff;
+  --bg-inset: #f8fafc;
+  --bg-badge-orange: #fff7ed;
+  --bg-badge-info: #eff6ff;
+  --bg-badge-warning: #fefce8;
+  --bg-badge-success: #f0fdf4;
+  --bg-code: #0f172a;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-orange: #ea580c;
+  --text-info: #2563eb;
+  --text-warning: #ca8a04;
+  --text-success: #16a34a;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+}

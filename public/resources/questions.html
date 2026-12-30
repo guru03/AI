@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RxJS & Observables — AI Web Hack Question Bank</title>
+
+  <!-- Prevent flash of wrong theme on page reload -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('ai-web-hack-theme');
+        const mode = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(mode);
+      } catch (e) {
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- =========================================================
+       1. common.css — Shared styles, layout & smooth transitions
+       ========================================================= -->
+  <style id="common-css">
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --brand-orange: #f97316;
+      --brand-orange-hover: #ea580c;
+      --radius-card: 0.75rem;
+      --radius-input: 0.5rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Smooth transitions when switching between Light & Dark mode */
+    body,
+    header,
+    nav,
+    aside,
+    main,
+    footer,
+    section,
+    article,
+    button,
+    a,
+    input,
+    .theme-surface,
+    .theme-inset,
+    .theme-chip {
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    /* macOS-style dark code block */
+    .code-window {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 0.625rem;
+      overflow: hidden;
+    }
+
+    .code-window-header {
+      background-color: #1e293b;
+      padding: 0.5rem 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+
+    .code-window pre {
+      font-family: var(--font-mono);
+      margin: 0;
+      padding: 1rem 1.125rem;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    /* Syntax highlight tokens */
+    .tok-kw { color: #c084fc; }      /* keyword */
+    .tok-fn { color: #60a5fa; }      /* function / operator */
+    .tok-str { color: #4ade80; }     /* string */
+    .tok-type { color: #fbbf24; }    /* type / class */
+    .tok-com { color: #64748b; font-style: italic; } /* comment */
+    .tok-num { color: #fb923c; }     /* number */
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-page);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+  </style>
+
+  <!-- =========================================================
+       2. light-theme.css — Existing Light Mode (Unchanged)
+       ========================================================= -->
+  <style id="light-theme-css">
+    :root,
+    html.light {
+      color-scheme: light;
+
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #f1f5f9;
+      --bg-inset: #f8fafc;
+      --bg-navbar: rgba(255, 255, 255, 0.96);
+
+      --bg-badge-orange: #fff7ed;
+      --bg-badge-info: #eff6ff;
+      --bg-badge-warning: #fefce8;
+      --bg-badge-success: #f0fdf4;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-orange: #ea580c;
+      --text-info: #2563eb;
+      --text-warning: #b45309;
+      --text-success: #15803d;
+
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+
+      --btn-signup-bg: #0f172a;
+      --btn-signup-hover: #1e293b;
+      --btn-signup-text: #ffffff;
+    }
+
+    html.light .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    html.light .theme-inset {
+      background-color: var(--bg-inset);
+      border-color: var(--border-subtle);
+    }
+
+    html.light .theme-chip {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+    html.light .theme-chip:hover {
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    html.light .btn-signup {
+      background-color: var(--btn-signup-bg);
+      color: var(--btn-signup-text);
+    }
+    html.light .btn-signup:hover {
+      background-color: var(--btn-signup-hover);
+    }
+  </style>
+
+  <!-- =========================================================
+       3. dark-theme.css — New Dark Mode (Scoped under html.dark)
+       ========================================================= -->
+  <style id="dark-theme-css">
+    html.dark {
+      color-scheme: dark;
+
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1e293b;
+      --bg-inset: #0f172a;
+      --bg-navbar: rgba(11, 17, 32, 0.94);
+
+      --bg-badge-orange: rgba(249, 115, 22, 0.16);
+      --bg-badge-info: rgba(59, 130, 246, 0.16);
+      --bg-badge-warning: rgba(234, 179, 8, 0.16);
+      --bg-badge-success: rgba(34, 197, 94, 0.16);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-orange: #fb923c;
+      --text-info: #60a5fa;
+      --text-warning: #facc15;
+      --text-success: #4ade80;
+
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+
+      --btn-signup-bg: #f97316;
+      --btn-signup-hover: #ea580c;
+      --btn-signup-text: #ffffff;
+    }
+
+    html.dark body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    html.dark header,
+    html.dark footer {
+      background-color: var(--bg-navbar);
+      border-color: var(--border-subtle);
+    }
+
+    html.dark .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    html.dark .theme-inset {
+      background-color: var(--bg-inset);
+      border-color: var(--border-subtle);
+    }
+
+    html.dark .theme-chip {
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+    html.dark .theme-chip:hover {
+      background-color: #334155;
+      color: var(--text-primary);
+    }
+
+    html.dark .btn-signup {
+      background-color: var(--btn-signup-bg);
+      color: var(--btn-signup-text);
+    }
+    html.dark .btn-signup:hover {
+      background-color: var(--btn-signup-hover);
+    }
+
+    html.dark input[type="email"],
+    html.dark input[type="text"] {
+      background-color: var(--bg-inset);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    html.dark input::placeholder {
+      color: var(--text-muted);
+    }
+    html.dark input:focus {
+      border-color: var(--brand-orange);
+      outline: none;
+    }
+
+    html.dark .badge-easy {
+      background-color: var(--bg-badge-success);
+      color: var(--text-success);
+    }
+    html.dark .badge-intermediate {
+      background-color: var(--bg-badge-warning);
+      color: var(--text-warning);
+    }
+    html.dark .badge-topic {
+      background-color: var(--bg-badge-info);
+      color: var(--text-info);
+    }
+    html.dark .badge-active-orange {
+      background-color: var(--bg-badge-orange);
+      color: var(--text-orange);
+    }
+
+    html.dark .code-window {
+      background-color: #020617;
+      border-color: #1e293b;
+    }
+    html.dark .code-window-header {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--bg-navbar); border-color: var(--border-subtle);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Left Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0 group">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white shadow-sm">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight" style="color: var(--text-primary);">
+          AI Web <span class="text-orange-500">Hack</span>
+        </span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Home</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Blog</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Tutorials</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Courses</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Books</a>
+        <a href="#" class="px-3 py-1.5 rounded-md bg-orange-50 text-orange-600 font-semibold border-b-2 border-orange-500 badge-active-orange">Questions</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Interview</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Videos</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">Roadmap</a>
+        <a href="#" class="px-2.5 py-1.5 rounded-md hover:text-orange-500" style="color: var(--text-secondary);">About</a>
+      </nav>
+
+      <!-- Right Actions: Theme Toggle + Login + Sign Up -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark and light mode"
+          title="Switch theme"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border theme-chip focus:outline-none focus:ring-2 focus:ring-orange-500"
+        >
+          <!-- Sun Icon (visible in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.02 0l-.7-.7M6.34 6.34l-.7-.7M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <!-- Moon Icon (visible in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <a href="#" class="hidden sm:inline-block text-sm font-medium px-2.5 py-1.5 hover:text-orange-500" style="color: var(--text-secondary);">Login</a>
+        <a href="#" class="btn-signup text-sm font-semibold px-4 py-2 rounded-lg shadow-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. THREE-COLUMN MAIN LAYOUT ==================== -->
+  <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ---------- LEFT SIDEBAR ---------- -->
+      <aside class="lg:col-span-3 xl:col-span-2 space-y-5">
+        <!-- Topics Card -->
+        <div class="theme-surface border rounded-xl p-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Topics</h2>
+          <ul class="space-y-1 text-sm">
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>Angular</span><span class="text-xs" style="color: var(--text-muted);">124</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>React</span><span class="text-xs" style="color: var(--text-muted);">98</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>JavaScript</span><span class="text-xs" style="color: var(--text-muted);">156</span>
+              </a>
+            </li>
+            <li>
+              <!-- Active orange pill -->
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold shadow-sm">
+                <span>RxJS &amp; Observables</span><span class="text-xs bg-white/20 px-1.5 py-0.5 rounded-full">42</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>TypeScript</span><span class="text-xs" style="color: var(--text-muted);">84</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>HTML &amp; CSS</span><span class="text-xs" style="color: var(--text-muted);">72</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>Node.js</span><span class="text-xs" style="color: var(--text-muted);">63</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>System Design</span><span class="text-xs" style="color: var(--text-muted);">38</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-500/10 hover:text-orange-500" style="color: var(--text-secondary);">
+                <span>Interview Tips</span><span class="text-xs" style="color: var(--text-muted);">29</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Popular Tags Card -->
+        <div class="theme-surface border rounded-xl p-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Popular Tags</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#observables</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#switchMap</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#angular</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#subjects</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#operators</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#async</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">#memory-leak</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ---------- MAIN CONTENT FEED ---------- -->
+      <main class="lg:col-span-9 xl:col-span-7 space-y-6">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b" style="border-color: var(--border-subtle);">
+          <div>
+            <p class="text-xs font-semibold text-orange-500 uppercase tracking-wider mb-1">Question Bank &bull; Angular</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color: var(--text-primary);">RxJS &amp; Observables</h1>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">Master reactive programming concepts, operators, and real-world interview questions.</p>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full theme-chip border w-fit">Showing 4 of 42 Questions</span>
+        </div>
+
+        <!-- Question Card 1 -->
+        <article id="q1" class="theme-surface border rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Q1</span>
+            <span class="badge-topic px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">RxJS Core</span>
+            <span class="badge-easy px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-green-700">Easy</span>
+            <span class="text-xs ml-auto" style="color: var(--text-muted);">2 min read</span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-primary);">
+            What is RxJS and why is it used in Angular?
+          </h2>
+
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            RxJS (Reactive Extensions for JavaScript) is a library for composing asynchronous and event-based programs using <strong style="color: var(--text-primary);">Observable sequences</strong>. Angular integrates RxJS deeply to handle HTTP requests, reactive forms, router events, and component communication cleanly.
+          </p>
+
+          <div class="theme-inset border rounded-lg p-4 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">Key Takeaways</p>
+            <ul class="space-y-1.5 text-sm" style="color: var(--text-secondary);">
+              <li class="flex items-start gap-2"><span class="text-orange-500 mt-1">&#9679;</span><span>Provides composable operators (<code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">map</code>, <code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">filter</code>, <code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">debounceTime</code>) to transform streams declaratively.</span></li>
+              <li class="flex items-start gap-2"><span class="text-orange-500 mt-1">&#9679;</span><span>Supports built-in cancellation via unsubscribing, preventing stale UI updates and memory leaks.</span></li>
+              <li class="flex items-start gap-2"><span class="text-orange-500 mt-1">&#9679;</span><span>Unifies async sources—timers, DOM events, WebSockets, and HTTP calls—under a single API.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Question Card 2 -->
+        <article id="q2" class="theme-surface border rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Q2</span>
+            <span class="badge-topic px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">Fundamentals</span>
+            <span class="badge-easy px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-green-700">Easy</span>
+            <span class="text-xs ml-auto" style="color: var(--text-muted);">3 min read</span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-primary);">
+            What is the difference between Observable and Promise?
+          </h2>
+
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            While both handle asynchronous operations, a <strong style="color: var(--text-primary);">Promise</strong> emits a single value eagerly when created, whereas an <strong style="color: var(--text-primary);">Observable</strong> is lazy, can emit multiple values over time, and can be cancelled.
+          </p>
+
+          <div class="theme-inset border rounded-lg p-4 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">Core Differences</p>
+            <ul class="space-y-1.5 text-sm" style="color: var(--text-secondary);">
+              <li class="flex items-start gap-2"><span class="text-orange-500 mt-1">&#9679;</span><span><strong style="color: var(--text-primary);">Values:</strong> Promises emit exactly one value; Observables emit zero, one, or many values.</span></li>
+              <li class="flex items-start gap-2"><span class="text-orange-500 mt-1">&#9679;</span><span><strong style="color: var(--text-primary);">Execution:</strong> Promises execute immediately; Observables are lazy and run only upon <code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">subscribe()</code>.</span></li>
+              <li class="flex items-start gap-2"><span class="text-orange-500 mt-1">&#9679;</span><span><strong style="color: var(--text-primary);">Cancellation:</strong> Observables can be cancelled anytime via <code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">unsubscribe()</code>.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Question Card 3 -->
+        <article id="q3" class="theme-surface border rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Q3</span>
+            <span class="badge-topic px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">Subjects</span>
+            <span class="badge-intermediate px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Intermediate</span>
+            <span class="text-xs ml-auto" style="color: var(--text-muted);">4 min read</span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-primary);">
+            What is a Subject vs BehaviorSubject?
+          </h2>
+
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Both are multicast Observables that act as both an Observer and an Observable. The key difference is that a <strong style="color: var(--text-primary);">BehaviorSubject</strong> requires an initial value and immediately replays its latest value to new subscribers.
+          </p>
+
+          <!-- macOS Code Block -->
+          <div class="code-window">
+            <div class="code-window-header">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-mono">subject-example.ts</span>
+            </div>
+            <pre><code><span class="tok-kw">import</span> { <span class="tok-type">Subject</span>, <span class="tok-type">BehaviorSubject</span> } <span class="tok-kw">from</span> <span class="tok-str">'rxjs'</span>;
+
+<span class="tok-com">// Subject: no initial value, late subscribers miss previous emissions</span>
+<span class="tok-kw">const</span> plain$ = <span class="tok-kw">new</span> <span class="tok-type">Subject</span>&lt;<span class="tok-type">string</span>&gt;();
+plain$.<span class="tok-fn">next</span>(<span class="tok-str">'First'</span>);
+plain$.<span class="tok-fn">subscribe</span>(val =&gt; console.<span class="tok-fn">log</span>(<span class="tok-str">'Subject:'</span>, val)); <span class="tok-com">// Logs nothing</span>
+
+<span class="tok-com">// BehaviorSubject: holds latest value &amp; emits immediately on subscribe</span>
+<span class="tok-kw">const</span> state$ = <span class="tok-kw">new</span> <span class="tok-type">BehaviorSubject</span>&lt;<span class="tok-type">string</span>&gt;(<span class="tok-str">'Initial'</span>);
+state$.<span class="tok-fn">subscribe</span>(val =&gt; console.<span class="tok-fn">log</span>(<span class="tok-str">'Behavior:'</span>, val)); <span class="tok-com">// Logs 'Initial'</span></code></pre>
+          </div>
+        </article>
+
+        <!-- Question Card 4 -->
+        <article id="q4" class="theme-surface border rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Q4</span>
+            <span class="badge-topic px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">Operators</span>
+            <span class="badge-intermediate px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Intermediate</span>
+            <span class="text-xs ml-auto" style="color: var(--text-muted);">5 min read</span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-primary);">
+            Explain switchMap vs mergeMap with a code example
+          </h2>
+
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            <strong style="color: var(--text-primary);">switchMap</strong> cancels the previous inner Observable whenever a new outer value arrives (ideal for typeahead search). <strong style="color: var(--text-primary);">mergeMap</strong> keeps all inner Observables active concurrently (ideal for independent parallel requests).
+          </p>
+
+          <!-- macOS Code Block -->
+          <div class="code-window">
+            <div class="code-window-header">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-mono">search-operators.ts</span>
+            </div>
+            <pre><code><span class="tok-kw">import</span> { <span class="tok-fn">debounceTime</span>, <span class="tok-fn">switchMap</span>, <span class="tok-fn">mergeMap</span> } <span class="tok-kw">from</span> <span class="tok-str">'rxjs/operators'</span>;
+
+<span class="tok-com">// switchMap: cancels stale search requests</span>
+searchInput$.<span class="tok-fn">pipe</span>(
+  <span class="tok-fn">debounceTime</span>(<span class="tok-num">300</span>),
+  <span class="tok-fn">switchMap</span>(term =&gt; <span class="tok-kw">this</span>.http.<span class="tok-fn">get</span>(<span class="tok-str">`/api/search?q=${term}`</span>))
+).<span class="tok-fn">subscribe</span>(results =&gt; <span class="tok-kw">this</span>.items = results);
+
+<span class="tok-com">// mergeMap: runs every save call concurrently without cancelling</span>
+saveClicks$.<span class="tok-fn">pipe</span>(
+  <span class="tok-fn">mergeMap</span>(payload =&gt; <span class="tok-kw">this</span>.http.<span class="tok-fn">post</span>(<span class="tok-str">'/api/save'</span>, payload))
+).<span class="tok-fn">subscribe</span>();</code></pre>
+          </div>
+
+          <div class="theme-inset border rounded-lg p-4">
+            <p class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">When to Use Which?</p>
+            <p class="text-sm" style="color: var(--text-secondary);">
+              Choose <code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">switchMap</code> for read-only GET queries where only the latest response matters. Use <code class="px-1.5 py-0.5 rounded text-xs font-mono theme-chip">mergeMap</code> for non-cancellable mutations or parallel uploads.
+            </p>
+          </div>
+        </article>
+      </main>
+
+      <!-- ---------- RIGHT SIDEBAR ---------- -->
+      <aside class="hidden xl:block xl:col-span-3 space-y-5">
+        <!-- Topic Pill Cloud -->
+        <div class="theme-surface border rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Explore Topics</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">RxJS</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">Signals</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">NgRx</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">HTTP</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">Forms</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">Change Detection</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">DI</span>
+            <span class="theme-chip border text-xs px-2.5 py-1 rounded-full cursor-pointer">Testing</span>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="theme-surface border rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Quick Navigation</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#q1" class="block hover:text-orange-500 truncate" style="color: var(--text-secondary);">Q1. What is RxJS in Angular?</a></li>
+            <li><a href="#q2" class="block hover:text-orange-500 truncate" style="color: var(--text-secondary);">Q2. Observable vs Promise</a></li>
+            <li><a href="#q3" class="block hover:text-orange-500 truncate" style="color: var(--text-secondary);">Q3. Subject vs BehaviorSubject</a></li>
+            <li><a href="#q4" class="block hover:text-orange-500 truncate" style="color: var(--text-secondary);">Q4. switchMap vs mergeMap</a></li>
+          </ul>
+        </div>
+
+        <!-- Study Progress Dark Card -->
+        <div class="rounded-xl p-5 bg-slate-900 text-white border border-slate-800 shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold">Study Progress</h3>
+            <span class="text-xs font-semibold text-orange-400">38%</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-3">You completed 16 of 42 RxJS questions.</p>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-3">
+            <div class="h-full bg-orange-500 rounded-full" style="width: 38%;"></div>
+          </div>
+          <button type="button" class="w-full py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+            Continue Practice
+          </button>
+        </div>
+
+        <!-- Difficulty Filter -->
+        <div class="theme-surface border rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Difficulty</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li class="flex items-center justify-between px-2.5 py-1.5 rounded-lg badge-active-orange bg-orange-50 text-orange-600 font-semibold">
+              <span>All Levels</span><span>42</span>
+            </li>
+            <li class="flex items-center justify-between px-2.5 py-1.5 rounded-lg" style="color: var(--text-secondary);">
+              <span>Easy</span><span>18</span>
+            </li>
+            <li class="flex items-center justify-between px-2.5 py-1.5 rounded-lg" style="color: var(--text-secondary);">
+              <span>Intermediate</span><span>16</span>
+            </li>
+            <li class="flex items-center justify-between px-2.5 py-1.5 rounded-lg" style="color: var(--text-secondary);">
+              <span>Advanced</span><span>8</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div class="theme-surface border rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Resources</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="flex items-center justify-between hover:text-orange-500" style="color: var(--text-secondary);"><span>RxJS Cheat Sheet</span><span class="text-xs">&rarr;</span></a></li>
+            <li><a href="#" class="flex items-center justify-between hover:text-orange-500" style="color: var(--text-secondary);"><span>Interactive Diagrams</span><span class="text-xs">&rarr;</span></a></li>
+            <li><a href="#" class="flex items-center justify-between hover:text-orange-500" style="color: var(--text-secondary);"><span>Mock Interviews</span><span class="text-xs">&rarr;</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter CTA -->
+        <div class="theme-surface border rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold" style="color: var(--text-primary);">Weekly Dev Newsletter</h3>
+          <p class="text-xs" style="color: var(--text-secondary);">Get top Angular &amp; RxJS interview questions every Sunday.</p>
+          <form onsubmit="handleSubscribe(event)" class="space-y-2">
+            <input type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-sm rounded-lg border" />
+            <button type="submit" class="w-full py-2 text-sm font-semibold rounded-lg bg-orange-500 hover:bg-orange-600 text-white transition">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 3. FOOTER ==================== -->
+  <footer class="border-t mt-12" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Brand -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500 text-white">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+            <span class="text-base font-extrabold" style="color: var(--text-primary);">AI Web <span class="text-orange-500">Hack</span></span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Practical tutorials, interview question banks, and roadmaps for modern frontend engineers.
+          </p>
+        </div>
+
+        <!-- Platform -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-primary);">Platform</h4>
+          <ul class="space-y-2 text-xs" style="color: var(--text-secondary);">
+            <li><a href="#" class="hover:text-orange-500">Question Bank</a></li>
+            <li><a href="#" class="hover:text-orange-500">Tutorials</a></li>
+            <li><a href="#" class="hover:text-orange-500">Courses</a></li>
+            <li><a href="#" class="hover:text-orange-500">Roadmaps</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-primary);">Resources</h4>
+          <ul class="space-y-2 text-xs" style="color: var(--text-secondary);">
+            <li><a href="#" class="hover:text-orange-500">RxJS Guide</a></li>
+            <li><a href="#" class="hover:text-orange-500">Interview Prep</a></li>
+            <li><a href="#" class="hover:text-orange-500">Cheat Sheets</a></li>
+            <li><a href="#" class="hover:text-orange-500">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Newsletter -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-primary);">Newsletter</h4>
+          <form onsubmit="handleSubscribe(event)" class="flex flex-col gap-2">
+            <input type="email" required placeholder="Enter your email" class="w-full px-3 py-2 text-xs rounded-lg border" />
+            <button type="submit" class="w-full py-2 text-xs font-semibold rounded-lg bg-orange-500 hover:bg-orange-600 text-white transition">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+        <p>&copy; 2026 AI Web Hack. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-orange-500">Privacy</a>
+          <a href="#" class="hover:text-orange-500">Terms</a>
+          <a href="#" class="hover:text-orange-500">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Message Box (replaces alert()) -->
+  <div id="toast" class="fixed bottom-20 right-6 z-50 hidden px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-xl border border-slate-700">
+    Subscribed! Thank you for joining AI Web Hack.
+  </div>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button
+    id="scrollTopBtn"
+    type="button"
+    aria-label="Scroll to top"
+    class="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full bg-orange-500 hover:bg-orange-600 text-white shadow-lg flex items-center justify-center transition transform hover:scale-105"
+  >
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ==================== 4. THEME & UI JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'ai-web-hack-theme';
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    /**
+     * Sync Sun/Moon icons with current theme state
+     */
+    function updateIcons(mode) {
+      if (mode === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        toggleBtn.setAttribute('title', 'Switch to Light Mode');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        toggleBtn.setAttribute('title', 'Switch to Dark Mode');
+      }
+    }
+
+    /**
+     * Apply theme and save preference to localStorage
+     */
+    function applyTheme(mode) {
+      root.classList.remove('light', 'dark');
+      root.classList.add(mode);
+      try {
+        localStorage.setItem(STORAGE_KEY, mode);
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+      updateIcons(mode);
+    }
+
+    // Initialize icons on load
+    updateIcons(root.classList.contains('dark') ? 'dark' : 'light');
+
+    // Toggle theme on button click
+    toggleBtn.addEventListener('click', function () {
+      const nextMode = root.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(nextMode);
+    });
+
+    // Scroll to top button
+    document.getElementById('scrollTopBtn').addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Inline toast notification for newsletter form (no alert())
+    function handleSubscribe(event) {
+      event.preventDefault();
+      event.target.reset();
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+  </script>
+</body>
+</html>
