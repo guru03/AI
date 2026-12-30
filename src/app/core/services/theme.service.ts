@@ -1,25 +1,36 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable, signal, effect, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 export type ThemeMode = 'light' | 'dark';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
+
   private readonly storageKey = 'ai-web-hack-theme';
+
+  private readonly platformId = inject(PLATFORM_ID);
+
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+
   readonly theme = signal<ThemeMode>(this.getInitialTheme());
 
   constructor() {
-    effect(() => {
-      const mode = this.theme();
-      const root = document.documentElement;
+    if (this.isBrowser) {
+      effect(() => {
+        const mode = this.theme();
 
-      root.classList.remove('light', 'dark');
-      root.classList.add(mode);
-      localStorage.setItem(this.storageKey, mode);
-    });
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(mode);
+
+        localStorage.setItem(this.storageKey, mode);
+      });
+    }
   }
 
   toggleTheme(): void {
-    this.theme.update((current) => (current === 'light' ? 'dark' : 'light'));
+    this.theme.update(current =>
+      current === 'light' ? 'dark' : 'light'
+    );
   }
 
   isDark(): boolean {
@@ -27,7 +38,13 @@ export class ThemeService {
   }
 
   private getInitialTheme(): ThemeMode {
+
+    if (!this.isBrowser || typeof localStorage === 'undefined') {
+      return 'light';
+    }
+
     const saved = localStorage.getItem(this.storageKey);
-    return saved === 'dark' ? 'dark' : 'light'; // Light mode is always default
+
+    return saved === 'dark' ? 'dark' : 'light';
   }
 }
