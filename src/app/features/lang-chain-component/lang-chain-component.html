@@ -1,20 +1,25 @@
-<p>lang-chain-component works!</p>
 
+<div
+    class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 transition-colors duration-200">
 
-
-<div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8
-    items-start">
-    <aside class="lg:col-span-3 space-y-6 sticky top-24 overflow-y-auto">
-        <span>Left side panel</span>
+    <!-- Left Side Panel -->
+    <aside
+        class="lg:col-span-3 space-y-6 sticky top-24 overflow-y-auto rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm transition-colors duration-200">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Left side panel</span>
     </aside>
 
+    <!-- Main Markdown Content Card -->
     <section class="lg:col-span-6 space-y-8">
-        <markdown src="/md_files/LangChain.md"></markdown>
+        <article
+            class="md-content rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-sm transition-colors duration-200">
+            <markdown src="/md_files/LangChain.md"></markdown>
+        </article>
     </section>
 
-    <aside class="lg:col-span-3 space-y-6 sticky top-24 overflow-y-auto">
-        <span>Right side panel</span>
+    <!-- Right Side Panel -->
+    <aside
+        class="lg:col-span-3 space-y-6 sticky top-24 overflow-y-auto rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm transition-colors duration-200">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Right side panel</span>
     </aside>
-
 
 </div>

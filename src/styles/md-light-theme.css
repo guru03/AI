@@ -1,0 +1,16 @@
+:root,
+html.light {
+  /* ...your existing light variables... */
+
+  --md-text-strong: #0f172a;
+  --md-text-body: #334155;
+  --md-text-muted: #64748b;
+  --md-border: #e2e8f0;
+  --md-link: #ea580c;
+  --md-quote-bg: #fff7ed;
+  --md-inline-code-bg: #f1f5f9;
+  --md-inline-code-text: #ea580c;
+  --md-code-bg: #0f172a;
+  --md-code-text: #f8fafc;
+  --md-table-head-bg: #f8fafc;
+}

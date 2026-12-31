@@ -1,0 +1,22 @@
+html.dark {
+  /* ...your existing dark variables... */
+
+  --md-text-strong: #f8fafc;
+  --md-text-body: #cbd5e1;
+  --md-text-muted: #94a3b8;
+  --md-border: #1e293b;
+  --md-link: #fb923c;
+  --md-quote-bg: rgba(249, 115, 22, 0.12);
+  --md-inline-code-bg: #1e293b;
+  --md-inline-code-text: #fb923c;
+  --md-code-bg: #020617;
+  --md-code-text: #e2e8f0;
+  --md-table-head-bg: #1e293b;
+}
+
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4 {
+  color: var(--md-text-strong);
+}

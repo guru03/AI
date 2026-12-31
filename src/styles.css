@@ -1,3 +1,10 @@
+/* This is Light and dark theme */
+
 @import './styles/common.css';
+@import './styles/md-common.css';
+
 @import './styles/light-theme.css';
+@import './styles/md-light-theme.css';
+
 @import './styles/dark-theme.css';
+@import './styles/md-dark-theme.css';
