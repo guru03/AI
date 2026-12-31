@@ -17,12 +17,26 @@ export const routes: Routes = [
         component: HomeComponent
     },
     {
-        path: 'Langchain',
+        path: 'langchain',
         component: LangChainComponent
     },
     {
         path: 'rag',
         component: RagComponent
     },
-    
+    {
+        path: 'lvm',
+        component: LangChainComponent
+    },
+    {
+        path: 'rag',
+        component: RagComponent
+    },
+
+    {
+        path: 'smartintelligence',
+        loadChildren: () =>
+            import('./features/smart-intelligence/smart-intelligence.routes').then(m => m.SMART_INTELLIGENCE_ROUTES)
+    },
+
 ];
