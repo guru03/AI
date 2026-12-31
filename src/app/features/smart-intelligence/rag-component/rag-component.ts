@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { MarkdownComponent } from 'ngx-markdown';
 
 @Component({
-  imports: [MarkdownComponent],
+  imports: [],
   selector: 'ai-rag-component',
   styleUrl: './rag-component.css',
   templateUrl: './rag-component.html',
 })
-export class RagComponent {}
+export class RAGComponent {}
