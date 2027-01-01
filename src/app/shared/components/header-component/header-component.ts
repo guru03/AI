@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeToggleComponent } from '../theme-toggle-component/theme-toggle-component';
@@ -10,4 +10,14 @@ import { ThemeToggleComponent } from '../theme-toggle-component/theme-toggle-com
   styleUrl: './header-component.css',
   templateUrl: './header-component.html',
 })
-export class HeaderComponent { }
+export class HeaderComponent {
+  mobileMenuOpen = signal(false);
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((open) => !open);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+}
