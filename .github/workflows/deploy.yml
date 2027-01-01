@@ -21,10 +21,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
@@ -34,6 +34,9 @@ jobs:
 
       - name: Build Angular
         run: npx ng build --configuration production --base-href /AI/
+
+      - name: Fix Angular routing
+        run: cp dist/AI/browser/index.html dist/AI/browser/404.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

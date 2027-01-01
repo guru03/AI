@@ -28,7 +28,6 @@
               "src/styles.css"
             ],
             "outputMode": "static",
-            "prerender": false,
             "security": {
               "allowedHosts": []
             }
