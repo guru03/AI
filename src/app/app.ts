@@ -1,8 +1,8 @@
 import { Component, HostListener, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './home-component/header-component/header-component';
-import { FooterComponent } from './home-component/footer-component/footer-component';
+import { HeaderComponent } from './shared/components/header-component/header-component';
+import { FooterComponent } from './shared/components/footer-component/footer-component';
 
 @Component({
   selector: 'ai-root',
