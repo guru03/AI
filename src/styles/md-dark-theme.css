@@ -1,6 +1,4 @@
 html.dark {
-  /* ...your existing dark variables... */
-
   --md-text-strong: #f8fafc;
   --md-text-body: #cbd5e1;
   --md-text-muted: #94a3b8;
@@ -14,9 +12,9 @@ html.dark {
   --md-table-head-bg: #1e293b;
 }
 
-.md-content h1,
-.md-content h2,
-.md-content h3,
-.md-content h4 {
+html.dark .md-content h1,
+html.dark .md-content h2,
+html.dark .md-content h3,
+html.dark .md-content h4 {
   color: var(--md-text-strong);
 }

@@ -1,22 +1,29 @@
 @import 'tailwindcss';
 
+/* Required in Tailwind v4 so dark:* classes follow html.dark instead of OS preference */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --brand-orange: #f97316;
   --brand-orange-hover: #ea580c;
   --radius-card: 0.75rem;
   --radius-input: 0.5rem;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-page);
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
-/* Smooth transitions when toggling themes */
+/* Smooth transitions when switching between Light & Dark mode */
 body,
 header,
 nav,
@@ -32,9 +39,61 @@ select,
 textarea,
 table,
 th,
-td {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+td,
+.theme-surface,
+.theme-inset,
+.theme-chip {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+/* macOS-style dark code block */
+.code-window {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 0.625rem;
+  overflow: hidden;
+}
+
+.code-window-header {
+  background-color: #1e293b;
+  padding: 0.5rem 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #334155;
+}
+
+.code-window pre {
+  font-family: var(--font-mono);
+  margin: 0;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+/* Syntax highlight tokens */
+.tok-kw {
+  color: #c084fc;
+} /* keyword */
+.tok-fn {
+  color: #60a5fa;
+} /* function / operator */
+.tok-str {
+  color: #4ade80;
+} /* string */
+.tok-type {
+  color: #fbbf24;
+} /* type / class */
+.tok-com {
+  color: #64748b;
+  font-style: italic;
+} /* comment */
+.tok-num {
+  color: #fb923c;
+} /* number */
 
 /* Consistent scrollbar styling */
 ::-webkit-scrollbar {

@@ -1,10 +1,13 @@
-/* This is Light and dark theme */
-
+/* 1. Core framework, @custom-variant dark, fonts, shared layout & transitions */
 @import './styles/common.css';
-@import './styles/md-common.css';
 
+/* 2. Light mode default tokens (:root, html.light) */
 @import './styles/light-theme.css';
 @import './styles/md-light-theme.css';
 
+/* 3. Dark mode overrides (html.dark) */
 @import './styles/dark-theme.css';
 @import './styles/md-dark-theme.css';
+
+/* 4. Markdown structural styles (consumes --md-* variables defined above) */
+@import './styles/md-common.css';

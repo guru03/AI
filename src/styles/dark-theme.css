@@ -1,11 +1,11 @@
 html.dark {
   color-scheme: dark;
 
-  --bg-page: #0b1120;            /* Deep navy page canvas */
-  --bg-surface: #111827;         /* Cards, navbar, sidebars, modals */
-  --bg-surface-elevated: #1e293b;/* Dropdowns, hover states, chips */
-  --bg-inset: #0f172a;           /* Nested answer boxes & form inputs */
-  --bg-navbar: rgba(11, 17, 32, 0.92);
+  --bg-page: #0b1120; /* Deep navy page canvas */
+  --bg-surface: #111827; /* Cards, navbar, sidebars, modals */
+  --bg-surface-elevated: #1e293b; /* Dropdowns, hover states, chips */
+  --bg-inset: #0f172a; /* Nested answer boxes & form inputs */
+  --bg-navbar: rgba(11, 17, 32, 0.94);
 
   --bg-badge-orange: rgba(249, 115, 22, 0.16);
   --bg-badge-info: rgba(59, 130, 246, 0.16);
@@ -13,9 +13,9 @@ html.dark {
   --bg-badge-success: rgba(34, 197, 94, 0.16);
   --bg-code: #020617;
 
-  --text-primary: #f8fafc;       /* Headings & primary text */
-  --text-secondary: #cbd5e1;     /* Body copy & explanations */
-  --text-muted: #94a3b8;         /* Metadata, counts, captions */
+  --text-primary: #f8fafc; /* Headings & primary text */
+  --text-secondary: #cbd5e1; /* Body copy & explanations */
+  --text-muted: #94a3b8; /* Metadata, counts, captions */
   --text-orange: #fb923c;
   --text-info: #60a5fa;
   --text-warning: #facc15;
@@ -23,7 +23,11 @@ html.dark {
 
   --border-subtle: #1e293b;
   --border-strong: #334155;
-  --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+
+  --btn-signup-bg: #f97316;
+  --btn-signup-hover: #ea580c;
+  --btn-signup-text: #ffffff;
 }
 
 /* ---------- Core Surfaces ---------- */
@@ -37,6 +41,28 @@ html.dark nav,
 html.dark footer {
   background-color: var(--bg-navbar);
   border-color: var(--border-subtle);
+}
+
+html.dark .theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+html.dark .theme-inset {
+  background-color: var(--bg-inset);
+  border-color: var(--border-subtle);
+}
+
+html.dark .theme-chip {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+
+html.dark .theme-chip:hover {
+  background-color: #334155;
+  color: var(--text-primary);
 }
 
 html.dark .bg-white {
@@ -98,37 +124,50 @@ html.dark .border-gray-300 {
   border-color: var(--border-strong);
 }
 
-/* ---------- Question Cards, Sidebars & Insets ---------- */
+/* ---------- Question Cards, Sidebars & Badges ---------- */
 html.dark article,
 html.dark aside > div,
 html.dark .card {
   box-shadow: var(--shadow-card);
 }
 
-/* Active left-sidebar orange filter remains vibrant */
-html.dark .bg-orange-50 {
-  background-color: var(--bg-badge-orange);
-  color: var(--text-orange);
-}
-
-html.dark .bg-blue-50 {
-  background-color: var(--bg-badge-info);
-  color: var(--text-info);
-}
-
-html.dark .bg-yellow-50,
-html.dark .bg-amber-50 {
-  background-color: var(--bg-badge-warning);
-  color: var(--text-warning);
-}
-
+html.dark .badge-easy,
 html.dark .bg-green-50,
 html.dark .bg-emerald-50 {
   background-color: var(--bg-badge-success);
   color: var(--text-success);
 }
 
+html.dark .badge-intermediate,
+html.dark .bg-yellow-50,
+html.dark .bg-amber-50 {
+  background-color: var(--bg-badge-warning);
+  color: var(--text-warning);
+}
+
+html.dark .badge-topic,
+html.dark .bg-blue-50 {
+  background-color: var(--bg-badge-info);
+  color: var(--text-info);
+}
+
+html.dark .badge-active-orange,
+html.dark .bg-orange-50 {
+  background-color: var(--bg-badge-orange);
+  color: var(--text-orange);
+}
+
 /* ---------- Code Blocks ---------- */
+html.dark .code-window {
+  background-color: var(--bg-code);
+  border-color: var(--border-subtle);
+}
+
+html.dark .code-window-header {
+  background-color: var(--bg-inset);
+  border-color: var(--border-subtle);
+}
+
 html.dark pre,
 html.dark .code-block {
   background-color: var(--bg-code);
@@ -194,6 +233,15 @@ html.dark .dropdown-menu {
 }
 
 /* ---------- Buttons ---------- */
+html.dark .btn-signup {
+  background-color: var(--btn-signup-bg);
+  color: var(--btn-signup-text);
+}
+
+html.dark .btn-signup:hover {
+  background-color: var(--btn-signup-hover);
+}
+
 html.dark button.bg-slate-900,
 html.dark a.bg-slate-900,
 html.dark button.bg-black {

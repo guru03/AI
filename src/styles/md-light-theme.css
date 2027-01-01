@@ -1,7 +1,5 @@
 :root,
 html.light {
-  /* ...your existing light variables... */
-
   --md-text-strong: #0f172a;
   --md-text-body: #334155;
   --md-text-muted: #64748b;

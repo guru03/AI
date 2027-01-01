@@ -1,10 +1,13 @@
 :root,
 html.light {
+  color-scheme: light;
+
   --bg-page: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-surface-subtle: #f1f5f9;
-  --bg-navbar: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
   --bg-inset: #f8fafc;
+  --bg-navbar: rgba(255, 255, 255, 0.96);
+
   --bg-badge-orange: #fff7ed;
   --bg-badge-info: #eff6ff;
   --bg-badge-warning: #fefce8;
@@ -16,10 +19,45 @@ html.light {
   --text-muted: #64748b;
   --text-orange: #ea580c;
   --text-info: #2563eb;
-  --text-warning: #ca8a04;
-  --text-success: #16a34a;
+  --text-warning: #b45309;
+  --text-success: #15803d;
 
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
-  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+
+  --btn-signup-bg: #0f172a;
+  --btn-signup-hover: #1e293b;
+  --btn-signup-text: #ffffff;
+}
+
+html.light .theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+html.light .theme-inset {
+  background-color: var(--bg-inset);
+  border-color: var(--border-subtle);
+}
+
+html.light .theme-chip {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+html.light .theme-chip:hover {
+  background-color: #e2e8f0;
+  color: var(--text-primary);
+}
+
+html.light .btn-signup {
+  background-color: var(--btn-signup-bg);
+  color: var(--btn-signup-text);
+}
+
+html.light .btn-signup:hover {
+  background-color: var(--btn-signup-hover);
 }

@@ -5,12 +5,18 @@
   word-wrap: break-word;
 }
 
+/* Remove extra top margin on very first heading */
+.md-content > :first-child {
+  margin-top: 0;
+}
+
 .md-content h1 {
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.25;
   margin-bottom: 0.75rem;
   letter-spacing: -0.02em;
+  color: var(--md-text-strong);
 }
 
 .md-content h2 {
@@ -21,6 +27,7 @@
   margin-bottom: 0.75rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--md-border);
+  color: var(--md-text-strong);
 }
 
 .md-content h3 {
@@ -28,6 +35,7 @@
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
+  color: var(--md-text-strong);
 }
 
 .md-content p {
@@ -89,7 +97,7 @@
 }
 
 .md-content code:not(pre code) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.875em;
   padding: 0.2rem 0.45rem;
   border-radius: 0.375rem;
@@ -107,7 +115,7 @@
 }
 
 .md-content pre code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--md-code-text);
@@ -131,9 +139,4 @@
   background-color: var(--md-table-head-bg);
   color: var(--md-text-strong);
   font-weight: 600;
-}
-
-/* Remove extra top margin on very first heading */
-.md-content > :first-child {
-  margin-top: 0;
 }
