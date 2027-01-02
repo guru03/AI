@@ -1,27 +1,181 @@
 <div
     class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 transition-colors duration-200">
 
-    <!-- Left Side Panel -->
-    <aside
-        class="lg:col-span-3 space-y-6 sticky top-24 overflow-y-auto rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm transition-colors duration-200">
-        <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Left side panel</span>
+    <!-- ==================== LEFT SIDE PANEL ==================== -->
+    <aside class="lg:col-span-3 space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] overflow-y-auto">
+
+        <!-- 1. Topics Filter Card -->
+        <div class="theme-surface rounded-2xl border p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">
+                    Topics
+                </h3>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full theme-chip border">4 Guides</span>
+            </div>
+
+            <nav class="space-y-1.5 text-sm font-medium">
+                <a routerLink="/smartintelligence/langchain" routerLinkActive="badge-active-orange font-semibold"
+                    class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors hover:text-orange-500"
+                    style="color: var(--text-secondary);">
+                    <span>LangChain Framework</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full badge-active-orange">Active</span>
+                </a>
+
+                <a routerLink="/smartintelligence/rag" routerLinkActive="badge-active-orange font-semibold"
+                    class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors hover:text-orange-500"
+                    style="color: var(--text-secondary);">
+                    <span>RAG Pipelines</span>
+                    <span class="text-xs" style="color: var(--text-muted);">12</span>
+                </a>
+
+                <a routerLink="/smartintelligence/lvm" routerLinkActive="badge-active-orange font-semibold"
+                    class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors hover:text-orange-500"
+                    style="color: var(--text-secondary);">
+                    <span>Large Vision Models</span>
+                    <span class="text-xs" style="color: var(--text-muted);">9</span>
+                </a>
+
+                <a routerLink="/smartintelligence/stable-diffusion" routerLinkActive="badge-active-orange font-semibold"
+                    class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors hover:text-orange-500"
+                    style="color: var(--text-secondary);">
+                    <span>Stable Diffusion</span>
+                    <span class="text-xs" style="color: var(--text-muted);">8</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 2. Popular Tags Card -->
+        <div class="theme-surface rounded-2xl border p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--text-muted);">
+                Popular Tags
+            </h3>
+            <div class="flex flex-wrap gap-2">
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #LangChain
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #LLMs
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #Chains
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #Memory
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #Agents
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #RAG
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #PromptTemplates
+                </span>
+                <span class="theme-chip border text-xs font-medium px-2.5 py-1 rounded-full cursor-pointer">
+                    #Hinglish
+                </span>
+            </div>
+        </div>
+
     </aside>
 
-    <!-- Main Markdown Content Card -->
+    <!-- ==================== MAIN MARKDOWN CONTENT ==================== -->
     <section class="lg:col-span-6 space-y-8">
-        <article
-            class="md-content rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-sm transition-colors duration-200">
-            <!-- <markdown src="/md_files/LargeVisionModels.md"></markdown> -->
-
-        <router-outlet></router-outlet>
-
+        <article class="md-content theme-surface rounded-2xl border p-6 sm:p-8 lg:p-10">
+            <router-outlet></router-outlet>
         </article>
     </section>
 
-    <!-- Right Side Panel -->
-    <aside
-        class="lg:col-span-3 space-y-6 sticky top-24 overflow-y-auto rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm transition-colors duration-200">
-        <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Right side panel</span>
+    <!-- ==================== RIGHT SIDE PANEL ==================== -->
+    <aside class="lg:col-span-3 space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] overflow-y-auto">
+
+        <!-- 1. On This Page (Quick Navigation) -->
+        <div class="theme-surface rounded-2xl border p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--text-muted);">
+                On This Page
+            </h3>
+            <ul class="space-y-2.5 text-sm border-l pl-3"
+                style="border-color: var(--border-subtle); color: var(--text-secondary);">
+                <li>
+                    <a href="#q1" class="block hover:text-orange-500 transition-colors">
+                        Q1. What is LangChain &amp; problem solved?
+                    </a>
+                </li>
+                <li>
+                    <a href="#hinglish" class="block hover:text-orange-500 transition-colors">
+                        Hinglish Explanation
+                    </a>
+                </li>
+                <li>
+                    <a href="#q2" class="block hover:text-orange-500 transition-colors">
+                        Q2. 5 Core Components of LangChain
+                    </a>
+                </li>
+                <li>
+                    <a href="#architecture" class="block hover:text-orange-500 transition-colors">
+                        Framework &amp; Architecture
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 2. Study Progress Card (matches your Question Bank dark progress card) -->
+        <div class="rounded-2xl p-5 bg-slate-900 dark:bg-slate-900 border border-slate-800 text-white shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Study Progress</span>
+                <span class="text-xs font-semibold text-orange-400">40%</span>
+            </div>
+            <p class="text-sm font-semibold mb-3">Section 1: LangChain Basics</p>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-orange-500 rounded-full" style="width: 40%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>2 of 5 questions read</span>
+                <span>~12 min left</span>
+            </div>
+        </div>
+
+        <!-- 3. Difficulty Breakdown -->
+        <div class="theme-surface rounded-2xl border p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--text-muted);">
+                Guide Overview
+            </h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-easy">Easy</span>
+                    <span style="color: var(--text-secondary);">Concepts &amp; Hinglish</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-intermediate">Intermediate</span>
+                    <span style="color: var(--text-secondary);">Chains &amp; Memory</span>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t"
+                    style="border-color: var(--border-subtle);">
+                    <span style="color: var(--text-muted);">Format</span>
+                    <span class="font-medium" style="color: var(--text-primary);">English + Hinglish</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Newsletter / Stay Updated Card -->
+        <div class="theme-surface rounded-2xl border p-5">
+            <h3 class="text-sm font-bold mb-1" style="color: var(--text-primary);">
+                Weekly AI Web Hack
+            </h3>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+                Get new LangChain, RAG, and Angular Signals notes delivered straight to your inbox.
+            </p>
+            <form class="space-y-2.5">
+                <input type="email" placeholder="you@example.com"
+                    class="w-full px-3 py-2 text-sm rounded-lg border theme-inset focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                <button type="submit"
+                    class="w-full py-2 px-4 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-colors shadow-sm">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+
     </aside>
 
 </div>
